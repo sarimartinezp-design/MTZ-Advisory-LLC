@@ -1,0 +1,41 @@
+ (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
+diff --git a/app/experience/page.tsx b/app/experience/page.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..f73556a4a122da1f49cec4b4a17ff3e3695d5d1d
+--- /dev/null
++++ b/app/experience/page.tsx
+@@ -0,0 +1,31 @@
++import type { Metadata } from 'next';
++import Container from '@/components/Container';
++import { buildMetadata } from '@/components/Meta';
++import PageIntro from '@/components/PageIntro';
++import { experience } from '@/components/siteData';
++
++export const metadata: Metadata = buildMetadata(
++  'Experience | MTZ Advisory, LLC',
++  'Select executive and consulting experience across retail, luxury, and private equity portfolio operations.',
++  '/experience',
++);
++
++export default function ExperiencePage() {
++  return (
++    <>
++      <PageIntro title="Select Experience" />
++      <section className="fade-section py-16">
++        <Container>
++          <div className="space-y-5">
++            {experience.map((item) => (
++              <article key={item.company} className="rounded-sm border border-lightgray bg-white p-8 shadow-subtle">
++                <h2 className="font-serif text-2xl">{item.company}</h2>
++                <p className="mt-4 text-lg leading-relaxed text-navy/80">{item.description}</p>
++              </article>
++            ))}
++          </div>
++        </Container>
++      </section>
++    </>
++  );
++}
+ 
+EOF
+)
