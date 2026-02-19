@@ -1,0 +1,32 @@
+import type { Metadata } from 'next';
+import Container from '@/components/Container';
+import { buildMetadata } from '@/components/Meta';
+import PageIntro from '@/components/PageIntro';
+import { approach } from '@/components/siteData';
+
+export const metadata: Metadata = buildMetadata(
+  'Approach | MTZ Advisory, LLC',
+  'A differentiated advisory perspective grounded in industry depth, consulting rigor, and private equity value creation.',
+  '/approach',
+);
+
+export default function ApproachPage() {
+  return (
+    <>
+      <PageIntro title={approach.headline} />
+      <section className="fade-section py-16">
+        <Container>
+          <div className="grid gap-6 md:grid-cols-3">
+            {approach.sections.map((section) => (
+              <article key={section.title} className="rounded-sm border border-lightgray bg-white p-8 shadow-subtle">
+                <h2 className="font-serif text-2xl">{section.title}</h2>
+                <p className="mt-4 text-lg leading-relaxed text-navy/80">{section.copy}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-10 max-w-3xl text-xl leading-relaxed text-navy/90">{approach.closing}</p>
+        </Container>
+      </section>
+    </>
+  );
+}
